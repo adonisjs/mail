@@ -7,6 +7,8 @@
  * file that was distributed with this source code.
  */
 
+import ky from 'ky'
+import { randomUUID } from 'node:crypto'
 import { createServer, type Server } from 'node:http'
 import { type AddressInfo } from 'node:net'
 
@@ -42,4 +44,40 @@ export function captureServer(responseBody: Record<string, any>) {
   })
 
   return { server, ready, payload, request }
+}
+
+/**
+ * Creates an address on a testmail.app inbox and reads back the message
+ * delivered to it, so integration tests can assert on what a provider
+ * actually delivered rather than what its API accepted.
+ */
+export function testmailInbox() {
+  const tag = randomUUID()
+
+  return {
+    address: `${process.env.TESTMAIL_NAMESPACE}.${tag}@inbox.testmail.app`,
+
+    /**
+     * The live query waits until the message arrives. Ky's per-attempt
+     * timeout would cut that wait short, so the whole read gets one
+     * 30 second budget instead
+     */
+    async getMessage() {
+      const { emails } = await ky
+        .get<{ emails: any[] }>('https://api.testmail.app/api/json', {
+          searchParams: {
+            apikey: process.env.TESTMAIL_API_KEY!,
+            namespace: process.env.TESTMAIL_NAMESPACE!,
+            tag,
+            headers: true,
+            livequery: true,
+          },
+          timeout: false,
+          totalTimeout: 30_000,
+        })
+        .json()
+
+      return emails[0]
+    },
+  }
 }
