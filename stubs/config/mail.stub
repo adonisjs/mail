@@ -78,6 +78,11 @@ const mailConfig = defineConfig({
       key: env.get('RESEND_API_KEY'),
       baseUrl: 'https://api.resend.com',
     }),
+    {{/if}} {{#if transports.includes('sequenzy')}}
+    sequenzy: transports.sequenzy({
+      key: env.get('SEQUENZY_API_KEY'),
+      baseUrl: 'https://api.sequenzy.com',
+    }),
     {{/if}} {{#if transports.includes('postmark')}}
     postmark: transports.postmark({
       key: env.get('POSTMARK_API_KEY'),

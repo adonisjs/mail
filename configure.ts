@@ -25,6 +25,7 @@ const ENV_VARIABLES: Record<string, Record<string, string | number>> = {
   mailgun: { MAILGUN_API_KEY: 'your-mailgun-api-key', MAILGUN_DOMAIN: 'mg.example.com' },
   sparkpost: { SPARKPOST_API_KEY: 'your-sparkpost-api-key' },
   resend: { RESEND_API_KEY: 'your-resend-api-key' },
+  sequenzy: { SEQUENZY_API_KEY: 'your-sequenzy-api-key' },
   brevo: { BREVO_API_KEY: 'your-brevo-api-key' },
   postmark: { POSTMARK_API_KEY: 'your-postmark-api-key' },
 }

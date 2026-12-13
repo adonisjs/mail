@@ -472,6 +472,48 @@ export type ResendSentMessageInfo = {
 
 /*
 |--------------------------------------------------------------------------
+| Sequenzy transport types
+|--------------------------------------------------------------------------
+*/
+
+export type SequenzyRuntimeConfig = {
+  slug?: string
+  variables?: Record<string, unknown>
+  preview?: string
+  trackAs?: string
+  emailType?: string
+  subscriberExternalId?: string
+  trackingSettings?: {
+    openTracking?: boolean
+    clickTracking?: boolean
+    replyTracking?: boolean
+  }
+  deliver?: boolean
+  idempotencyKey?: string
+}
+
+/**
+ * Sequenzy transport config
+ */
+export type SequenzyConfig = SequenzyRuntimeConfig & {
+  key: string
+  baseUrl: string
+}
+
+/**
+ * Response returned by the Sequenzy API
+ */
+export type SequenzySentMessageInfo = {
+  success: boolean
+  emailSendId: string
+  jobId?: string
+  status?: string
+  messageId: string
+  envelope: ResponseEnvelope
+}
+
+/*
+|--------------------------------------------------------------------------
 | Brevo transport types
 |--------------------------------------------------------------------------
 */

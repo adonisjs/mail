@@ -14,6 +14,7 @@ import type { SESTransport } from './transports/ses.js'
 import type { SMTPTransport } from './transports/smtp.js'
 import type { BrevoTransport } from './transports/brevo.js'
 import type { ResendTransport } from './transports/resend.js'
+import type { SequenzyTransport } from './transports/sequenzy.js'
 import type { MailgunTransport } from './transports/mailgun.js'
 import type { PostmarkTransport } from './transports/postmark.js'
 import type { SparkPostTransport } from './transports/sparkpost.js'
@@ -23,6 +24,7 @@ import type {
   BrevoConfig,
   MailerConfig,
   ResendConfig,
+  SequenzyConfig,
   MailgunConfig,
   PostmarkConfig,
   SparkPostConfig,
@@ -86,6 +88,7 @@ export const transports: {
   mailgun: (config: MailgunConfig) => ConfigProvider<() => MailgunTransport>
   sparkpost: (config: SparkPostConfig) => ConfigProvider<() => SparkPostTransport>
   resend: (config: ResendConfig) => ConfigProvider<() => ResendTransport>
+  sequenzy: (config: SequenzyConfig) => ConfigProvider<() => SequenzyTransport>
   brevo: (config: BrevoConfig) => ConfigProvider<() => BrevoTransport>
   postmark: (config: PostmarkConfig) => ConfigProvider<() => PostmarkTransport>
   /**
@@ -121,6 +124,12 @@ export const transports: {
     return configProvider.create(async () => {
       const { ResendTransport } = await import('./transports/resend.js')
       return () => new ResendTransport(config)
+    })
+  },
+  sequenzy(config) {
+    return configProvider.create(async () => {
+      const { SequenzyTransport } = await import('./transports/sequenzy.js')
+      return () => new SequenzyTransport(config)
     })
   },
   brevo(config) {
