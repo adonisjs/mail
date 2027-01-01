@@ -83,6 +83,11 @@ const mailConfig = defineConfig({
       key: env.get('POSTMARK_API_KEY'),
       baseUrl: 'https://api.postmarkapp.com',
     }),
+    {{/if}} {{#if transports.includes('mailkite')}}
+    mailkite: transports.mailkite({
+      key: env.get('MAILKITE_API_KEY'),
+      baseUrl: 'https://api.mailkite.dev',
+    }),
     {{/if}}
   },
 })

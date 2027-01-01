@@ -27,6 +27,7 @@ const ENV_VARIABLES: Record<string, Record<string, string | number>> = {
   resend: { RESEND_API_KEY: 'your-resend-api-key' },
   brevo: { BREVO_API_KEY: 'your-brevo-api-key' },
   postmark: { POSTMARK_API_KEY: 'your-postmark-api-key' },
+  mailkite: { MAILKITE_API_KEY: 'your-mailkite-api-key' },
 }
 
 /**

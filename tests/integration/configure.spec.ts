@@ -51,6 +51,7 @@ test.group('Configure', (group) => {
       '../../index.js',
       '--transports=sparkpost',
       '--transports=resend',
+      '--transports=mailkite',
       '--transports=smtp',
     ])
     await command.exec()
@@ -80,6 +81,14 @@ test.group('Configure', (group) => {
     await assert.fileContains(
       'config/mail.ts',
       `
+    mailkite: transports.mailkite({
+      key: env.get('MAILKITE_API_KEY'),
+      baseUrl: 'https://api.mailkite.dev',
+    }),`
+    )
+    await assert.fileContains(
+      'config/mail.ts',
+      `
     smtp: transports.smtp({
       host: env.get('SMTP_HOST'),
       port: env.get('SMTP_PORT'),
@@ -97,6 +106,7 @@ test.group('Configure', (group) => {
 
     await assert.fileContains('.env', 'SPARKPOST_API_KEY')
     await assert.fileContains('.env', 'RESEND_API_KEY')
+    await assert.fileContains('.env', 'MAILKITE_API_KEY')
     await assert.fileContains('.env', 'SMTP_HOST')
     await assert.fileContains('.env', 'SMTP_PORT')
     await assert.fileContains('.env', 'MAIL_MAILER')
@@ -105,12 +115,13 @@ test.group('Configure', (group) => {
 
     await assert.fileContains('start/env.ts', 'SPARKPOST_API_KEY: Env.schema.string()')
     await assert.fileContains('start/env.ts', 'RESEND_API_KEY: Env.schema.string()')
+    await assert.fileContains('start/env.ts', 'MAILKITE_API_KEY: Env.schema.string()')
     await assert.fileContains('start/env.ts', 'SMTP_HOST: Env.schema.string()')
     await assert.fileContains('start/env.ts', 'SMTP_PORT: Env.schema.number()')
 
     await assert.fileContains(
       'start/env.ts',
-      `MAIL_MAILER: Env.schema.enum(['sparkpost', 'resend', 'smtp'] as const)`
+      `MAIL_MAILER: Env.schema.enum(['sparkpost', 'resend', 'mailkite', 'smtp'] as const)`
     )
     await assert.fileContains('start/env.ts', 'MAIL_FROM_NAME: Env.schema.string()')
     await assert.fileContains('start/env.ts', 'MAIL_FROM_ADDRESS: Env.schema.string()')

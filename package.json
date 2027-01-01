@@ -25,6 +25,7 @@
     "./transports/sparkpost": "./build/src/transports/sparkpost.js",
     "./transports/cloudflare": "./build/src/transports/cloudflare.js",
     "./transports/postmark": "./build/src/transports/postmark.js",
+    "./transports/mailkite": "./build/src/transports/mailkite.js",
     "./messengers/memory": "./build/src/messengers/memory_queue.js"
   },
   "engines": {
@@ -152,6 +153,7 @@
       "src/transports/sparkpost.ts",
       "src/transports/cloudflare.ts",
       "src/transports/postmark.ts",
+      "src/transports/mailkite.ts",
       "src/messengers/memory_queue.ts"
     ],
     "outDir": "./build",
