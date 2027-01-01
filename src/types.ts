@@ -565,6 +565,39 @@ export type PostmarkSentMessageInfo = {
 
 /*
 |--------------------------------------------------------------------------
+| MailKite transport types
+|--------------------------------------------------------------------------
+*/
+
+export type MailKiteRuntimeConfig = {
+  templateId?: string
+  templateData?: Record<string, any>
+  metadata?: Record<string, string | number | boolean | null>
+  attribution?: boolean
+  trackOpens?: boolean
+  trackClicks?: boolean
+}
+
+/**
+ * MailKite transport config
+ */
+export type MailKiteConfig = MailKiteRuntimeConfig & {
+  key: string
+  baseUrl: string
+}
+
+/**
+ * Response returned by the MailKite API
+ */
+export type MailKiteSentMessageInfo = {
+  messageId: string
+  envelope: ResponseEnvelope
+  id: string
+  status: string
+}
+
+/*
+|--------------------------------------------------------------------------
 | Mailer service types
 |--------------------------------------------------------------------------
 */

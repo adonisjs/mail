@@ -18,6 +18,7 @@ import { SESTransport } from '../../src/transports/ses.js'
 import { SMTPTransport } from '../../src/transports/smtp.js'
 import { ResendTransport } from '../../src/transports/resend.js'
 import { MailgunTransport } from '../../src/transports/mailgun.js'
+import { MailKiteTransport } from '../../src/transports/mailkite.js'
 import { defineConfig, transports } from '../../src/define_config.js'
 import { SparkPostTransport } from '../../src/transports/sparkpost.js'
 
@@ -66,6 +67,11 @@ test.group('Define config', () => {
     const resendFactory = await resendProvider.resolver(app)
     assert.instanceOf(resendFactory(), ResendTransport)
     expectTypeOf(resendFactory()).toMatchTypeOf<ResendTransport>()
+
+    const mailkiteProvider = transports.mailkite({ key: 'dummy', baseUrl: 'dummy' })
+    const mailkiteFactory = await mailkiteProvider.resolver(app)
+    assert.instanceOf(mailkiteFactory(), MailKiteTransport)
+    expectTypeOf(mailkiteFactory()).toMatchTypeOf<MailKiteTransport>()
   })
 
   test('create mail manager using defineConfig method', async ({ assert, expectTypeOf }) => {

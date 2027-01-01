@@ -16,6 +16,7 @@ import type { BrevoTransport } from './transports/brevo.js'
 import type { ResendTransport } from './transports/resend.js'
 import type { MailgunTransport } from './transports/mailgun.js'
 import type { PostmarkTransport } from './transports/postmark.js'
+import type { MailKiteTransport } from './transports/mailkite.js'
 import type { SparkPostTransport } from './transports/sparkpost.js'
 import type {
   SESConfig,
@@ -24,6 +25,7 @@ import type {
   MailerConfig,
   ResendConfig,
   MailgunConfig,
+  MailKiteConfig,
   PostmarkConfig,
   SparkPostConfig,
   MailManagerTransportFactory,
@@ -88,6 +90,7 @@ export const transports: {
   resend: (config: ResendConfig) => ConfigProvider<() => ResendTransport>
   brevo: (config: BrevoConfig) => ConfigProvider<() => BrevoTransport>
   postmark: (config: PostmarkConfig) => ConfigProvider<() => PostmarkTransport>
+  mailkite: (config: MailKiteConfig) => ConfigProvider<() => MailKiteTransport>
   /**
    * NOTE: The Cloudflare Email Service is still in beta, so its transport is
    * intentionally not exposed here yet. Re-add it once the service reaches GA.
@@ -133,6 +136,12 @@ export const transports: {
     return configProvider.create(async () => {
       const { PostmarkTransport } = await import('./transports/postmark.js')
       return () => new PostmarkTransport(config)
+    })
+  },
+  mailkite(config) {
+    return configProvider.create(async () => {
+      const { MailKiteTransport } = await import('./transports/mailkite.js')
+      return () => new MailKiteTransport(config)
     })
   },
 }

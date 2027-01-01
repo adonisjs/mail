@@ -7,6 +7,34 @@
 ## Introduction
 The AdonisJS Mail package is built on top of Nodemailer with support for **queueing emails**, **better testing experience using fakes**, and an **extensive suite of officially maintained transports**.
 
+## Built-in transports
+The package exposes the following transports through the `transports` helper. HTTP transports accept a `key`, the provider API `baseUrl` and provider specific runtime options.
+
+| Transport | Helper | API base URL |
+| --- | --- | --- |
+| SMTP | `transports.smtp` | — |
+| Amazon SES | `transports.ses` | — |
+| Mailgun | `transports.mailgun` | `https://api.mailgun.net/v3` |
+| SparkPost | `transports.sparkpost` | `https://api.sparkpost.com/api/v1` |
+| Resend | `transports.resend` | `https://api.resend.com` |
+| Brevo | `transports.brevo` | `https://api.brevo.com/v3` |
+| Postmark | `transports.postmark` | `https://api.postmarkapp.com` |
+| MailKite | `transports.mailkite` | `https://api.mailkite.dev` |
+
+```ts
+import { defineConfig, transports } from '@adonisjs/mail'
+
+export default defineConfig({
+  default: 'mailkite',
+  mailers: {
+    mailkite: transports.mailkite({
+      key: env.get('MAILKITE_API_KEY'),
+      baseUrl: 'https://api.mailkite.dev',
+    }),
+  },
+})
+```
+
 ## Official Documentation
 The documentation is available on the [AdonisJS website](https://docs.adonisjs.com/guides/mail)
 
